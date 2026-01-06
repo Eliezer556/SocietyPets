@@ -1,0 +1,77 @@
+{% load static %}
+<header class="sticky top-0 z-[100] w-full bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+        <a href="{% url 'Index' %}" class="relative z-[110] flex-shrink-0">
+            <img class="h-10 md:h-12 w-auto transition-transform hover:scale-105" src="{% static './img/SOCIETYPETS.png' %}" alt="Logo">
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-8">
+            <a href="{% url 'Mascotas' %}" class="text-sm font-bold text-slate-600 hover:text-indigo-600 transition-colors">Mascotas</a>
+            <a href="{% url 'Adoption' %}" class="text-sm font-bold text-slate-600 hover:text-indigo-600 transition-colors">Adoptar</a>
+            <a href="{% url 'estadisticas' %}" class="text-sm font-bold text-slate-600 hover:text-indigo-600 transition-colors">Estadísticas</a>
+            <a href="{% url 'formacion' %}" class="text-sm font-bold text-slate-600 hover:text-indigo-600 transition-colors">Formación</a>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+            <div class="hidden sm:block">
+                {% if request.user.is_anonymous %}
+                    <a href="{% url 'Register' %}" class="bg-indigo-600 text-white px-6 py-2.5 rounded-full text-sm font-bold shadow-md hover:bg-indigo-700 transition-all">Registrarme</a>
+                {% else %}
+                    <a href="{% url 'perfil' %}" class="flex items-center space-x-2 text-slate-700 hover:text-indigo-600 transition-colors group">
+                        <span class="font-bold text-sm">{{request.user.username}}</span>
+                        <ion-icon name="person-circle-outline" class="text-2xl group-hover:scale-110 transition-transform"></ion-icon>
+                    </a>
+                {% endif %}
+            </div>
+
+            <button id="mobile-menu-button" class="md:hidden relative z-[110] p-2 text-slate-800 focus:outline-none">
+                <ion-icon id="menu-icon" name="menu-outline" class="text-3xl transition-all duration-300"></ion-icon>
+            </button>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-[105] transform translate-x-full transition-transform duration-500 ease-in-out md:hidden flex flex-col">
+        <div class="flex flex-col pt-28 px-8 space-y-6">
+            <a href="{% url 'Mascotas' %}" class="text-2xl font-black text-slate-900 flex items-center gap-4">
+                <ion-icon name="paw-outline" class="text-indigo-600"></ion-icon> Mascotas
+            </a>
+            <a href="{% url 'Adoption' %}" class="text-2xl font-black text-slate-900 flex items-center gap-4">
+                <ion-icon name="heart-outline" class="text-indigo-600"></ion-icon> Adoptar
+            </a>
+            <a href="{% url 'estadisticas' %}" class="text-2xl font-black text-slate-900 flex items-center gap-4">
+                <ion-icon name="stats-chart-outline" class="text-indigo-600"></ion-icon> Estadísticas
+            </a>
+            <a href="{% url 'formacion' %}" class="text-2xl font-black text-slate-900 flex items-center gap-4">
+                <ion-icon name="book-outline" class="text-indigo-600"></ion-icon> Formación
+            </a>
+            <hr class="border-slate-100 my-4">
+            {% if request.user.is_anonymous %}
+                <a href="{% url 'Register' %}" class="w-full bg-indigo-600 text-white py-4 rounded-2xl text-center font-bold text-lg">Registrarme</a>
+            {% else %}
+                <a href="{% url 'perfil' %}" class="text-xl font-bold text-indigo-600">Mi Perfil</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<script>
+    // Se envolvió en un DOMContentLoaded para evitar errores de carga
+    document.addEventListener('DOMContentLoaded', () => {
+        const menuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', () => {
+            const isOpened = mobileMenu.classList.contains('translate-x-0');
+            if (isOpened) {
+                mobileMenu.classList.replace('translate-x-0', 'translate-x-full');
+                menuIcon.setAttribute('name', 'menu-outline');
+                document.body.classList.remove('overflow-hidden');
+            } else {
+                mobileMenu.classList.replace('translate-x-full', 'translate-x-0');
+                menuIcon.setAttribute('name', 'close-outline');
+                document.body.classList.add('overflow-hidden');
+            }
+        });
+    });
+</script>

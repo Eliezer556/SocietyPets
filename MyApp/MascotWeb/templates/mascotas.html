@@ -1,0 +1,62 @@
+{% extends "layouts/index.html" %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    
+    <div class="relative bg-slate-900 rounded-2xl md:rounded-3xl overflow-hidden mb-10 md:mb-16 shadow-2xl">
+        <img class="absolute inset-0 w-full h-full object-cover opacity-50" src="{% static './img/adoption-pet3.png' %}" alt="Background">
+        <div class="relative z-10 px-6 py-20 md:py-28 text-center">
+            <h1 class="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight">
+                Encuentra a tu <span class="text-indigo-400">compañero ideal</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-200 font-light max-w-2xl mx-auto leading-relaxed">
+                Todos necesitamos un amigo junto a nosotros. Explora nuestras mascotas esperando un hogar.
+            </p>
+        </div>
+    </div>
+
+    <main class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-y-10 gap-x-6 md:gap-x-8 pb-12">
+        {% for pet in pets %}
+        <div class="group bg-white rounded-3xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-slate-100 flex flex-col">
+            
+            <div class="relative aspect-[4/5] overflow-hidden">
+                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="{{pet.img.url}}" alt="{{pet.name}}">
+                <div class="absolute top-4 right-4">
+                    <span class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-slate-700 shadow-sm uppercase italic">
+                        {{ pet.get_sexo_display }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="p-6 flex flex-col flex-grow">
+                <div class="mb-4">
+                    <h3 class="text-2xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">{{pet.name}}</h3>
+                    <p class="text-indigo-500 font-semibold text-sm tracking-wide uppercase">{{pet.raza}}</p>
+                </div>
+
+                <div class="space-y-3 mb-6">
+                    <div class="flex items-center text-slate-600 text-sm italic">
+                        <ion-icon name="calendar-outline" class="mr-2 text-indigo-400"></ion-icon>
+                        <span>Edad: {{pet.edad}} años</span>
+                    </div>
+                </div>
+
+                <div class="mt-auto">
+                    <a href="{% url 'Adoption' %}?flag={{pet.id}}" 
+                       class="flex items-center justify-center w-full py-3.5 px-4 bg-slate-900 text-white rounded-xl font-bold hover:bg-indigo-600 transition-all shadow-lg hover:shadow-indigo-200 active:scale-95 gap-2">
+                        <ion-icon name="heart" class="text-lg"></ion-icon>
+                        Adoptar
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full py-24 text-center bg-white rounded-3xl border-2 border-dashed border-slate-200 mx-4">
+            <ion-icon name="paw" class="text-6xl text-slate-200 mb-4"></ion-icon>
+            <p class="text-slate-500 text-xl font-medium">No hay mascotas disponibles en este momento.</p>
+        </div>
+        {% endfor %}
+    </main>
+</div>
+{% endblock %}

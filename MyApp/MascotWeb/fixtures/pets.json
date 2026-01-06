@@ -1,0 +1,242 @@
+[
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 1,
+        "fields": {
+            "name": "Buddy",
+            "raza": "Labrador Retriever",
+            "cantidad": 1,
+            "edad": 2,
+            "img": "path/to/labrador.jpg",
+            "description": "Perro amigable y activo, ideal para familias."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 2,
+        "fields": {
+            "name": "Bella",
+            "raza": "German Shepherd",
+            "cantidad": 1,
+            "edad": 4,
+            "img": "path/to/german_shepherd.jpg",
+            "description": "Leal y protector, excelente para vigilancia."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 3,
+        "fields": {
+            "name": "Max",
+            "raza": "Golden Retriever",
+            "cantidad": 1,
+            "edad": 3,
+            "img": "path/to/golden_retriever.jpg",
+            "description": "Dócil y cariñoso, perfecto para niños."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 4,
+        "fields": {
+            "name": "Lucy",
+            "raza": "Bulldog",
+            "cantidad": 1,
+            "edad": 5,
+            "img": "path/to/bulldog.jpg",
+            "description": "Relajado y de aspecto peculiar, muy amigable."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 5,
+        "fields": {
+            "name": "Charlie",
+            "raza": "Beagle",
+            "cantidad": 1,
+            "edad": 2,
+            "img": "path/to/beagle.jpg",
+            "description": "Curioso y enérgico, con un gran sentido del olfato."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 6,
+        "fields": {
+            "name": "Daisy",
+            "raza": "Poodle",
+            "cantidad": 1,
+            "edad": 1,
+            "img": "path/to/poodle.jpg",
+            "description": "Inteligente y elegante, con un pelaje único."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 7,
+        "fields": {
+            "name": "Rocky",
+            "raza": "Rottweiler",
+            "cantidad": 1,
+            "edad": 6,
+            "img": "path/to/rottweiler.jpg",
+            "description": "Fuerte y protector, con una naturaleza cariñosa."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 8,
+        "fields": {
+            "name": "Molly",
+            "raza": "Dachshund",
+            "cantidad": 1,
+            "edad": 2,
+            "img": "path/to/dachshund.jpg",
+            "description": "Pequeño y juguetón, con una personalidad encantadora."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 9,
+        "fields": {
+            "name": "Zoey",
+            "raza": "Shih Tzu",
+            "cantidad": 1,
+            "edad": 3,
+            "img": "path/to/shih_tzu.jpg",
+            "description": "Afectuoso y elegante, con un pelaje largo y sedoso."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 10,
+        "fields": {
+            "name": "Jake",
+            "raza": "Boxer",
+            "cantidad": 1,
+            "edad": 5,
+            "img": "path/to/boxer.jpg",
+            "description": "Activo y leal, ideal para familias enérgicas."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 11,
+        "fields": {
+            "name": "Oscar",
+            "raza": "Siberian Husky",
+            "cantidad": 1,
+            "edad": 4,
+            "img": "path/to/siberian_husky.jpg",
+            "description": "Hermoso y trabajador, conocido por sus ojos azules."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 12,
+        "fields": {
+            "name": "Luna",
+            "raza": "Chihuahua",
+            "cantidad": 1,
+            "edad": 1,
+            "img": "path/to/chihuahua.jpg",
+            "description": "Pequeño pero valiente, perfecto para hogares pequeños."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 13,
+        "fields": {
+            "name": "Milo",
+            "raza": "Dalmatian",
+            "cantidad": 1,
+            "edad": 3,
+            "img": "path/to/dalmatian.jpg",
+            "description": "Elegante y enérgico, con un pelaje único de manchas."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 14,
+        "fields": {
+            "name": "Simba",
+            "raza": "Persian",
+            "cantidad": 1,
+            "edad": 5,
+            "img": "path/to/persian_cat.jpg",
+            "description": "Gato tranquilo y elegante, con un pelaje suave."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 15,
+        "fields": {
+            "name": "Chloe",
+            "raza": "Maine Coon",
+            "cantidad": 1,
+            "edad": 4,
+            "img": "path/to/maine_coon.jpg",
+            "description": "Grande y amistoso, excelente compañero."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 16,
+        "fields": {
+            "name": "Leo",
+            "raza": "Bengal",
+            "cantidad": 1,
+            "edad": 2,
+            "img": "path/to/bengal.jpg",
+            "description": "Activo y exótico, con un patrón de manchas único."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 17,
+        "fields": {
+            "name": "Lilly",
+            "raza": "Sphynx",
+            "cantidad": 1,
+            "edad": 3,
+            "img": "path/to/sphynx.jpg",
+            "description": "Único y sin pelo, cariñoso y juguetón."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 18,
+        "fields": {
+            "name": "Bella",
+            "raza": "British Shorthair",
+            "cantidad": 1,
+            "edad": 5,
+            "img": "path/to/british_shorthair.jpg",
+            "description": "Majestuoso y amigable, con un pelaje denso."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 19,
+        "fields": {
+            "name": "Oliver",
+            "raza": "Ragdoll",
+            "cantidad": 1,
+            "edad": 3,
+            "img": "path/to/ragdoll.jpg",
+            "description": "Afectuoso y tranquilo, le encanta ser acariciado."
+        }
+    },
+    {
+        "model": "MyAppWeb.pet",
+        "pk": 20,
+        "fields": {
+            "name": "Mimi",
+            "raza": "Abyssinian",
+            "cantidad": 1,
+            "edad": 2,
+            "img": "path/to/abyssinian.jpg",
+            "description": "Activo y curioso, con un pelaje brillante."
+        }
+    }
+]

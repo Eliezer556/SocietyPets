@@ -1,0 +1,88 @@
+body {
+    font-family: "Roboto", sans-serif;
+    background-image: url(./img/fondo_registro_mascota.png);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+}
+
+.mascotas-register-box {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+}
+
+.mascotas-register-form {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 15px;
+    width: 600px;
+    height: 700px;
+    justify-content: center;
+    align-items: center;
+    padding: 0px 80px;
+    box-sizing: border-box;
+}
+
+.mascotas-register-form button {
+    background-color: rgb(34, 34, 149);
+    width: 180px;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: 450;
+}
+
+.mascotas-register-form button:hover {
+    background-color: rgb(22, 22, 101);
+    cursor: pointer;
+}
+
+.mascotas-register-form h1 {
+    font-family: "Roboto", sans-serif;
+    text-align: center;
+    margin: 0;
+}
+
+.mascotas-register-form p {
+    margin: 10px 0px;
+}
+
+.mascotas-register-form p label {
+    font-family: "Roboto", sans-serif;
+    display: block;
+    text-align: center;
+    color: rgb(58, 58, 58);
+}
+
+.mascotas-register-form p textarea {
+    border-radius: 10px;
+    border: 2px solid rgb(97, 97, 97);
+    height: 100px;
+}
+
+.mascotas-register-form p input {
+    border: none;
+    background-color: rgb(237, 237, 237);
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.mascotas-register-form p select {
+    border: none;
+    background-color: rgb(237, 237, 237);
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.mascotas-register-form p select:hover {
+    background-color: rgb(197, 197, 197);
+    cursor: pointer;
+}

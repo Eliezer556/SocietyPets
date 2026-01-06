@@ -1,0 +1,71 @@
+body {
+    font-family: "Roboto", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.table-solicitud-main {
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(255, 255, 255);
+    gap: 10px;
+    margin: 20px;
+    box-sizing: border-box;
+}
+
+.table-solicitud-main h2 {
+    background-color: rgb(22, 22, 96);
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.table-solicitud-main table {
+    background-color: rgb(213, 213, 213);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.table-solicitud-main th {
+    margin: 0px;
+    padding: 0px;
+    text-align: center;
+    width: 100px;
+    font-weight: 450;
+    font-size: 20px;
+}
+
+
+.btn-aprobar {
+    font-family: "Roboto", sans-serif;
+    background-color: rgb(27, 94, 27);
+    color: white;
+    border: none;
+    font-size: 15px;
+    padding: 5px;
+    border-radius: 4px;
+    font-weight: 450;
+}
+
+.btn-rechazar {
+    font-family: "Roboto", sans-serif;
+    background-color: rgb(94, 27, 27);
+    color: white;
+    border: none;
+    font-size: 15px;
+    padding: 5px;
+    border-radius: 4px;
+    font-weight: 450;
+}
+
+.table-solicitud-main table .tr-date {
+    background-color: rgb(245, 245, 245);
+    text-align: center;
+    font-size: 18px;
+    font-weight: 450;
+    color: rgb(39, 39, 39);
+}
+
+.table-solicitud-main table .tr-date .scroll-text {
+    font-size: 15px;
+}

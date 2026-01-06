@@ -1,0 +1,100 @@
+{% extends "layouts/index.html" %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <main class="relative bg-indigo-900 rounded-3xl overflow-hidden shadow-2xl mb-16">
+        <div class="absolute inset-0 opacity-20">
+            <img src="{% static './img/planeta.png' %}" class="w-full h-full object-cover" alt="Mundo">
+        </div>
+        <div class="relative z-10 px-8 py-20 text-center">
+            <h1 class="text-4xl md:text-6xl font-black text-white mb-6">Mascotas sin hogar</h1>
+            <p class="text-xl text-indigo-100 max-w-2xl mx-auto font-light leading-relaxed">
+                Millones de animales esperan una oportunidad. Las cifras son una llamada a la acción para nuestra comunidad.
+            </p>
+        </div>
+    </main>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+        <div class="bg-white p-8 rounded-3xl shadow-md border-b-4 border-indigo-500 transform hover:-translate-y-2 transition-all">
+            <p class="text-slate-500 font-bold uppercase tracking-widest text-xs mb-2">A Nivel Mundial</p>
+            <h2 class="text-5xl font-black text-slate-900 mb-2">+600M</h2>
+            <p class="text-slate-600 text-sm">Animales de compañía viven en las calles actualmente.</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl shadow-md border-b-4 border-pink-500 transform hover:-translate-y-2 transition-all">
+            <p class="text-slate-500 font-bold uppercase tracking-widest text-xs mb-2">Situación de Calle</p>
+            <h2 class="text-5xl font-black text-slate-900 mb-2">75%</h2>
+            <p class="text-slate-600 text-sm">De la población global de perros son considerados errantes.</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl shadow-md border-b-4 border-emerald-500 transform hover:-translate-y-2 transition-all">
+            <p class="text-slate-500 font-bold uppercase tracking-widest text-xs mb-2">En Venezuela</p>
+            <h2 class="text-5xl font-black text-slate-900 mb-2">+1M</h2>
+            <p class="text-slate-600 text-sm">Estimación de perros y gatos abandonados en el país.</p>
+        </div>
+    </section>
+
+    <section class="space-y-24 mb-24">
+        <article class="flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1 space-y-6">
+                <h3 class="text-3xl font-bold text-slate-900 leading-tight">La realidad global del abandono</h3>
+                <p class="text-slate-600 leading-relaxed text-lg">
+                    Según la <b>Organización Mundial de Sanidad Animal</b>, la población global de perros supera los 700 millones. La falta de programas de esterilización y la compra impulsiva son los mayores detonantes.
+                </p>
+            </div>
+            <div class="flex-1">
+                <img src="{% static './img/mascotascalle1.avif' %}" class="rounded-3xl shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500" alt="Cifras">
+            </div>
+        </article>
+
+        <article class="flex flex-col md:flex-row-reverse items-center gap-12">
+            <div class="flex-1 space-y-6">
+                <h3 class="text-3xl font-bold text-slate-900 leading-tight">El impacto en Venezuela</h3>
+                <p class="text-slate-600 leading-relaxed text-lg">
+                    La crisis económica y la migración han generado una ola de abandono sin precedentes. Organizaciones como la <b>Red de Ayuda Canina</b> luchan por mitigar el impacto en salud pública y bienestar animal.
+                </p>
+                <div class="bg-indigo-50 p-6 rounded-2xl border-l-4 border-indigo-500 italic text-indigo-700">
+                    "Muchos dueños se ven obligados a migrar, dejando a sus compañeros en situaciones vulnerables."
+                </div>
+            </div>
+            <div class="flex-1">
+                <img src="{% static './img/venezuela.png' %}" class="rounded-3xl shadow-2xl -rotate-2 hover:rotate-0 transition-transform duration-500" alt="Venezuela">
+            </div>
+        </article>
+    </section>
+
+    <section class="bg-slate-900 rounded-3xl p-8 md:p-12 shadow-2xl">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-white mb-2">Evolución del Abandono</h2>
+            <p class="text-slate-400">Datos basados en reportes de protectoras (Estimaciones anuales)</p>
+        </div>
+        
+        <div class="flex items-end justify-between h-80 gap-2 md:gap-4 px-4 border-b border-slate-700">
+            <div class="group relative flex-1 flex flex-col items-center">
+                <div class="bg-indigo-500 w-full rounded-t-xl transition-all duration-500 group-hover:bg-indigo-400" style="height: 90%;">
+                    <span class="absolute -top-10 left-1/2 -translate-x-1/2 bg-white text-slate-900 text-[10px] md:text-xs font-bold py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">380k+</span>
+                </div>
+                <span class="text-slate-400 mt-4 text-sm font-bold">2020</span>
+            </div>
+            <div class="group relative flex-1 flex flex-col items-center">
+                <div class="bg-indigo-500 w-full rounded-t-xl transition-all duration-500 group-hover:bg-indigo-400" style="height: 60%;">
+                    <span class="absolute -top-10 left-1/2 -translate-x-1/2 bg-white text-slate-900 text-[10px] md:text-xs font-bold py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">285k</span>
+                </div>
+                <span class="text-slate-400 mt-4 text-sm font-bold">2021</span>
+            </div>
+            <div class="group relative flex-1 flex flex-col items-center">
+                <div class="bg-indigo-500 w-full rounded-t-xl transition-all duration-500 group-hover:bg-indigo-400" style="height: 75%;">
+                    <span class="absolute -top-10 left-1/2 -translate-x-1/2 bg-white text-slate-900 text-[10px] md:text-xs font-bold py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">288k</span>
+                </div>
+                <span class="text-slate-400 mt-4 text-sm font-bold">2022</span>
+            </div>
+            <div class="group relative flex-1 flex flex-col items-center">
+                <div class="bg-indigo-600 w-full rounded-t-xl transition-all duration-500 group-hover:bg-indigo-400 shadow-lg shadow-indigo-500/20" style="height: 82%;">
+                    <span class="absolute -top-10 left-1/2 -translate-x-1/2 bg-white text-slate-900 text-[10px] md:text-xs font-bold py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">298k</span>
+                </div>
+                <span class="text-slate-400 mt-4 text-sm font-bold">2023</span>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

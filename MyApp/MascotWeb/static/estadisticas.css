@@ -1,0 +1,155 @@
+.main-stadistics {
+    display: flex;
+    width: 100%;
+    height: 500px;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-content-stadistics {
+    width: 50%;
+}
+
+.title-stadistics {
+    font-family: "Roboto", sans-serif;
+    font-size: 75px;
+    font-weight: 450;
+    color: white;
+    text-shadow: -1px 5px 8px rgba(24,24,24,0.63);
+    margin: 0px;
+}
+
+.main-content-stadistics p {
+    font-family: "Roboto", sans-serif;
+    font-size: 28px;
+    font-weight: 450;
+    color: white;
+    text-shadow: -1px 5px 8px rgba(24,24,24,0.63);
+    margin: 0px;
+}
+
+.main-stadistics img {
+    opacity: 90%;
+}
+
+/* SVG STADISTICS */
+
+.svg-stadistics {
+    height: 355px;
+}
+
+/* SECCION DE LAS ESTADISTICAS DE MASCOTAS */
+
+
+.section-stadistics {
+    width: 100%;
+    height: 1500px;
+    background-color: #f6fbff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ARTICULO DE ESTADISTICAS */
+
+.article-stadistics {
+    display: flex;
+    flex-direction: row;
+    width: 70%;
+    height: 400px;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* ARTICULO DE ESTADISTICAS 2 VENEZUELA */
+
+.article-stadistics2 {
+    display: flex;
+    flex-direction: column;
+    width: 70%;
+    height: 400px;
+    align-items: center;
+    box-sizing: border-box;
+    margin-top: 40px;
+}
+
+
+
+/* ARTICLE IMG */
+
+.article-img img{
+    width: 300px;
+    height: 240px;
+    margin: 0px 10px;
+    border-radius: 5px;
+    
+}
+
+.article-img2 img {
+    width: 200px;
+    height: 200px;
+}
+
+
+/* TITULO DE LA SECCION DE ESTADISTICAS */
+
+.title-stadistics-section {
+    margin: 0px;
+    color: rgb(28, 28, 28);
+    font-family: "Roboto", sans-serif;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.article-text p {
+    font-family: "Roboto", sans-serif;
+    font-size: 20px;
+    color: rgb(54, 54, 54);
+    text-align: justify;
+    font-weight: 300;
+    line-height: 150%;
+}
+
+/* ARTICULO DE GRAFICAS DE ESTADISTICAS */
+.section-grafics {
+    width: 100%;
+    height: 500px;
+    background-color: #f6fbff;
+}
+
+
+.title-grafics {
+    margin: 0;
+    font-size: 35px;
+    font-weight: 500;
+    text-align: center;
+
+}
+
+/* GRAFICS */
+.chart {
+    display: flex;
+    align-items: flex-end; /* Alinea las barras desde la parte inferior */
+    justify-content: space-between;
+    width: 60%;
+    height: 300px;
+    border-left: 2px solid #000;
+    border-bottom: 2px solid #000;
+    padding: 10px;
+    margin: 0 auto;
+}
+
+.bar {
+    width: 20%;
+    background-color: #2f52bb;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px 5px 0 0;
+    transition: background-color 0.3s ease;
+}
+
+.bar:hover {
+    background-color: #1f205d;
+}
+

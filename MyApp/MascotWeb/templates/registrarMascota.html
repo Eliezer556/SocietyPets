@@ -1,0 +1,149 @@
+{% extends "layouts/index.html" %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen bg-slate-50 py-16 px-4">
+    <div class="max-w-4xl mx-auto">
+        
+        <a href="{% url 'Mascotas' %}" class="inline-flex items-center gap-2 text-slate-500 hover:text-indigo-600 font-bold mb-8 transition-colors group">
+            <ion-icon name="arrow-back-outline" class="group-hover:-translate-x-1 transition-transform"></ion-icon>
+            Volver al listado
+        </a>
+
+        <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-slate-200 overflow-hidden border border-slate-100">
+            <div class="bg-slate-900 px-8 py-10 text-center relative">
+                <div class="relative z-10">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-indigo-500 rounded-2xl mb-4 shadow-lg shadow-indigo-500/30">
+                        <ion-icon name="paw" class="text-3xl text-white"></ion-icon>
+                    </div>
+                    <h1 class="text-3xl font-black text-white uppercase tracking-tight">Registrar Mascota</h1>
+                    <p class="text-slate-400 mt-2">Ingresa los datos del nuevo integrante para que sea visible en la plataforma.</p>
+                </div>
+            </div>
+
+            <form action="{% url 'registrarMascota' %}" method="POST" class="p-8 md:p-12 space-y-6" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                    
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold text-slate-700 uppercase tracking-wide ml-1">Nombre</label>
+                        <div class="relative">
+                            <ion-icon name="pencil-outline" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></ion-icon>
+                            {{ form.name }}
+                        </div>
+                        {% if form.name.errors %}<p class="text-rose-500 text-xs mt-1">{{ form.name.errors.0 }}</p>{% endif %}
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold text-slate-700 uppercase tracking-wide ml-1">Raza / Especie</label>
+                        <div class="relative">
+                            <ion-icon name="search-outline" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></ion-icon>
+                            {{ form.raza }}
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold text-slate-700 uppercase tracking-wide ml-1">Sexo</label>
+                        <div class="relative">
+                            <ion-icon name="male-female-outline" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></ion-icon>
+                            {{ form.sexo }}
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold text-slate-700 uppercase tracking-wide ml-1">Edad</label>
+                        <div class="relative">
+                            <ion-icon name="calendar-outline" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></ion-icon>
+                            {{ form.edad }}
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold text-slate-700 uppercase tracking-wide ml-1">Cantidad</label>
+                        <div class="relative">
+                            <ion-icon name="copy-outline" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></ion-icon>
+                            {{ form.cantidad }}
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold text-slate-700 uppercase tracking-wide ml-1">Foto Principal</label>
+                        <div class="relative">
+                            <ion-icon name="image-outline" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg z-10"></ion-icon>
+                            {{ form.img }}
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2 md:col-span-2">
+                        <label class="text-sm font-bold text-slate-700 uppercase tracking-wide ml-1">Descripción / Historia</label>
+                        <div class="relative">
+                            <ion-icon name="document-text-outline" class="absolute left-4 top-4 text-slate-400 text-lg"></ion-icon>
+                            {{ form.description }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-8 border-t border-slate-100">
+                    <button type="submit" class="w-full bg-indigo-600 text-white py-5 rounded-2xl font-black text-xl shadow-xl shadow-indigo-100 hover:bg-indigo-700 hover:-translate-y-1 transition-all active:scale-95 flex items-center justify-center gap-3">
+                        <ion-icon name="cloud-upload" class="text-2xl"></ion-icon>
+                        CONFIRMAR REGISTRO
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    input, select, textarea {
+        width: 100% !important;
+        padding: 0.875rem 1rem 0.875rem 3.5rem !important; /* Espacio para el icono */
+        background-color: #f8fafc !important; /* bg-slate-50 */
+        border: 2px solid #f1f5f9 !important; /* border-slate-100 */
+        border-radius: 1rem !important; /* rounded-2xl */
+        outline: none !important;
+        transition: all 0.3s ease !important;
+        color: #334155 !important; /* text-slate-700 */
+        font-weight: 500 !important;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: #6366f1 !important; /* indigo-500 */
+        background-color: white !important;
+        box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.1) !important;
+    }
+
+    textarea {
+        min-height: 140px;
+        padding-top: 1rem !important;
+        line-height: 1.6;
+    }
+
+    input[type="file"] {
+        padding-top: 0.7rem !important;
+        cursor: pointer;
+    }
+
+    .errorlist {
+        display: none; 
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const fields = {
+            'id_name': 'Ej: Max, Pelusa...',
+            'id_raza': 'Ej: Golden Retriever, Criollo...',
+            'id_description': 'Cuéntanos un poco sobre su personalidad...',
+            'id_edad': 'Ej: 2 años',
+            'id_cantidad': 'Número de mascotas disponibles'
+        };
+
+        for (const [id, placeholder] of Object.entries(fields)) {
+            const el = document.getElementById(id);
+            if (el) el.placeholder = placeholder;
+        }
+    });
+</script>
+{% endblock %}

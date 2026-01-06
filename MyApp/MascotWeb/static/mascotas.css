@@ -1,0 +1,157 @@
+.header-caja{
+    display: flex;
+    width: 100%;
+    height: 100% ;
+    flex-wrap: wrap;
+    justify-content: center;
+    background-color: white;
+}
+
+.header-mascotas-adoption {
+    display: flex;
+}
+
+.box-title-mascot {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: center;
+    /* align-items: center; */
+    
+}
+
+/* CAJA DE REGISTRO DE MASCOTA */
+
+.mascotas-register-box {
+    display: flex;
+    width: 100%;
+    height: 500px;
+    background-color: white;
+    justify-content: center;
+}
+
+/* .mascotas-register-box .title-register-mascota {
+    font-family: "Roboto", sans-serif;
+    font-size: 40px;
+    font-weight: bold;
+    color: rgb(31, 31, 31);
+    text-shadow: none;
+} */
+
+
+
+
+
+.img-mascotas-adoption {
+    mask-image: linear-gradient(
+        white 80%,
+        transparent
+    );
+}
+
+.title-mascot {
+    font-size:80px;
+    color: white;
+    font-weight: bold;
+    font-family: "Roboto", sans-serif;
+    margin: 0px;
+    padding: 0px;
+    text-shadow: -1px 5px 8px rgba(24,24,24,0.63);
+}
+
+.text-mascot {
+    font-size: 35px;
+    color: white;
+    font-weight: 350;
+    font-family: "Roboto", sans-serif;
+    margin: 0px;
+    padding: 0px;
+    text-shadow: -1px 5px 8px rgba(24,24,24,0.63);
+}
+
+.caja-img {
+    display: block;
+    width: 100%;
+    height: 220px;
+}
+
+.caja {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    width: 300px;
+    height: 395px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: white;
+    border-radius: 10px;
+    margin: 20px;
+    -webkit-box-shadow: 0px 0px 13px -2px rgba(0,0,0,0.75);
+    -moz-box-shadow: 0px 0px 13px -2px rgba(0,0,0,0.75);
+    box-shadow: 0px 0px 13px -2px rgba(0,0,0,0.75);
+}
+
+.caja-titulo-mascota {
+    color: #ffffff;
+    font-family: "Roboto", sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+    margin: 0px 10px;
+}
+
+.caja-titulo {
+    display: flex;
+    width: 100%;
+    height: 35px;
+    background-color: rgb(17, 17, 87);
+    align-items: center;
+    justify-content: center;
+}
+
+.caja-inner {
+    display: flex;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    justify-content: center;
+}
+
+.caja-inner-data {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.caja-inner-data h5 {
+    display: inline-block;
+    overflow: hidden;
+    margin: 5px 5px;
+    padding: 0px;
+    font-family: "Roboto", sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.btn-adopted-pet {
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+    height: 50px;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-adopted-pet .caja-btn {
+    overflow: hidden;
+    box-sizing: border-box;
+    text-decoration: none;
+    width: 100%;
+    color: white;
+    background-color: rgb(23, 45, 168);
+    padding: 15px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 400;
+    font-family: "Roboto", sans-serif; 
+}

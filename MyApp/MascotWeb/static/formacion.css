@@ -1,0 +1,105 @@
+.section-formacion-mascota {
+    width: 100%;
+    height: 3150px;
+    background-color: #f6fbff;
+}
+
+.container-formacion {
+    width: 80%;
+    margin: 0 auto;
+    text-align: center;
+    padding: 20px;
+}
+
+.cuidado-perros {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.cuidado-perros .img-container img {
+    width: 350px;
+}
+
+.title-container-formacion {
+    font-size: 50px;
+    color: #181818;
+    margin-bottom: 20px;
+    text-shadow: none;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.title-container-formacion2 {
+    font-size: 35px;
+    color: #181818;
+    text-transform: uppercase;
+    font-weight: 450;
+    text-shadow: none;
+}
+
+.text-formacion {
+    font-size: 20px;
+    color: #242424;
+    font-weight: 400;
+    text-align: center;
+    width: 600px;
+}
+
+.img-container {
+    margin: 20px 0;
+}
+
+.img-container img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.tips ul {
+    list-style-type: none;
+    padding: 0;
+    text-align: center;
+}
+
+.tips ul li {
+    font-size: 16px;
+    color: #444;
+    padding: 5px 0;
+}
+
+.two-columns {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.column {
+    flex: 1;
+}
+
+.column img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.title-formacion-h3 {
+    font-size: 30px;
+    font-weight: 450;
+    color: #181818;
+}

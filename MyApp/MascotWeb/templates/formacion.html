@@ -1,0 +1,113 @@
+{% extends "layouts/index.html" %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 py-12">
+    
+    <div class="text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-black text-slate-900 mb-4">Guía de Formación</h1>
+        <p class="text-slate-500 text-lg">Aprende a darle la mejor vida a tu nuevo compañero.</p>
+    </div>
+
+    <div class="flex justify-center mb-12">
+        <div class="inline-flex bg-slate-100 p-1.5 rounded-2xl shadow-inner">
+            <button onclick="switchTab('perros')" id="btn-perros" 
+                class="tab-btn active px-8 py-3 rounded-xl font-bold transition-all flex items-center gap-2">
+                <ion-icon name="paw"></ion-icon> Cuidado de Perros
+            </button>
+            <button onclick="switchTab('gatos')" id="btn-gatos" 
+                class="tab-btn px-8 py-3 rounded-xl font-bold transition-all flex items-center gap-2 text-slate-500 hover:text-slate-700">
+                <ion-icon name="logo-octocat"></ion-icon> Cuidado de Gatos
+            </button>
+        </div>
+    </div>
+
+    <div class="relative min-h-[600px]">
+        
+        <div id="content-perros" class="tab-content transition-all duration-500 opacity-100 scale-100">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-12">
+                <div class="bg-indigo-600 rounded-[2rem] overflow-hidden shadow-2xl rotate-2">
+                    <img src="{% static './img/perrosFormacion.png' %}" class="w-full h-full object-cover" alt="Perros">
+                </div>
+                <div class="space-y-4">
+                    <h2 class="text-3xl font-black text-slate-900">Expertos en Caninos</h2>
+                    <p class="text-slate-600">Un perro feliz requiere equilibrio entre ejercicio, nutrición y reglas claras. Explora los pilares fundamentales aquí abajo.</p>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                {% include "layouts/partials/acordeon.html" with title="Alimentación" icon="restaurant" content="Usa croquetas de calidad, controla porciones y mantén siempre agua fresca." color="indigo" %}
+                {% include "layouts/partials/acordeon.html" with title="Comportamiento" icon="walk" content="Paseos diarios, comandos básicos como 'sentado' y socialización constante." color="indigo" %}
+                {% include "layouts/partials/acordeon.html" with title="Salud y Veterinaria" icon="medkit" content="Vacunas al día (Rabia, Parvovirus) y chequeos anuales preventivos." color="indigo" %}
+            </div>
+        </div>
+
+        <div id="content-gatos" class="tab-content hidden transition-all duration-500 opacity-0 scale-95 absolute inset-0">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-12">
+                <div class="bg-amber-500 rounded-[2rem] overflow-hidden shadow-2xl -rotate-2">
+                    <img src="{% static './img/cuidadodeGato.jpg' %}" class="w-full h-full object-cover" alt="Gatos">
+                </div>
+                <div class="space-y-4">
+                    <h2 class="text-3xl font-black text-slate-900">Sabiduría Felina</h2>
+                    <p class="text-slate-600">Los gatos son independientes pero sociables. Entender su lenguaje corporal es la clave para una convivencia sana.</p>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                {% include "layouts/partials/acordeon.html" with title="Dieta Felina" icon="fish" content="Alta en proteínas, evita comida humana tóxica y prioriza hidratación." color="amber" %}
+                {% include "layouts/partials/acordeon.html" with title="Hogar y Rascadores" icon="home" content="Proporciona espacios verticales y rascadores para sus garras." color="amber" %}
+                {% include "layouts/partials/acordeon.html" with title="Salud Específica" icon="heart-half" content="Atención a la leucemia felina y control regular de riñones." color="amber" %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .tab-btn.active {
+        @apply bg-white text-indigo-600 shadow-sm;
+    }
+    .tab-content {
+        transform-origin: top;
+    }
+</style>
+
+<script>
+    function switchTab(target) {
+        const pContent = document.getElementById('content-perros');
+        const gContent = document.getElementById('content-gatos');
+        const pBtn = document.getElementById('btn-perros');
+        const gBtn = document.getElementById('btn-gatos');
+
+        if (target === 'perros') {
+            // Mostrar Perros
+            pContent.classList.remove('hidden', 'opacity-0', 'scale-95');
+            pContent.classList.add('opacity-100', 'scale-100');
+            gContent.classList.add('hidden', 'opacity-0', 'scale-95');
+            // Estilo botones
+            pBtn.classList.add('active', 'text-indigo-600');
+            pBtn.classList.remove('text-slate-500');
+            gBtn.classList.remove('active', 'text-indigo-600');
+            gBtn.classList.add('text-slate-500');
+        } else {
+            // Mostrar Gatos
+            gContent.classList.remove('hidden', 'opacity-0', 'scale-95');
+            gContent.classList.add('opacity-100', 'scale-100', 'relative');
+            pContent.classList.add('hidden', 'opacity-0', 'scale-95');
+            // Estilo botones
+            gBtn.classList.add('active', 'text-amber-600');
+            gBtn.classList.remove('text-slate-500');
+            pBtn.classList.remove('active', 'text-indigo-600');
+            pBtn.classList.add('text-slate-500');
+        }
+    }
+
+    // Lógica simple para acordeones
+    document.querySelectorAll('.accordion-header').forEach(button => {
+        button.addEventListener('click', () => {
+            const body = button.nextElementSibling;
+            body.classList.toggle('hidden');
+            button.querySelector('ion-icon[name="chevron-down-outline"]').classList.toggle('rotate-180');
+        });
+    });
+</script>
+{% endblock %}

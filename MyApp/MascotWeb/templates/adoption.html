@@ -1,0 +1,210 @@
+{% extends "layouts/index.html" %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+    {% if pet_Info %}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
+                <div class="relative aspect-square">
+                    <img class="w-full h-full object-cover" src="{{pet_Info.img.url}}" alt="{{pet_Info.name}}">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-8">
+                        <h2 class="text-4xl font-black text-white capitalize">{{pet_Info.name}}</h2>
+                        <span class="inline-block mt-2 px-3 py-1 bg-indigo-500 text-white text-xs font-bold rounded-full uppercase tracking-widest">
+                            {{pet_Info.raza}}
+                        </span>
+                    </div>
+                </div>
+                <div class="p-8 space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-2xl">
+                            <p class="text-xs text-slate-500 font-bold uppercase">Edad</p>
+                            <p class="text-lg font-bold text-slate-900">{{pet_Info.edad}} años</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl">
+                            <p class="text-xs text-slate-500 font-bold uppercase">Sexo</p>
+                            <p class="text-lg font-bold text-slate-900">{{pet_Info.get_sexo_display}}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-bold uppercase mb-2">Descripción</p>
+                        <p class="text-slate-600 leading-relaxed italic">"{{pet_Info.description}}"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-7">
+            <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-slate-100 relative overflow-hidden">
+                
+                {% if request.user.is_anonymous %}
+                <div class="absolute inset-0 z-20 bg-white/80 backdrop-blur-md flex items-center justify-center p-8 text-center">
+                    <div class="max-w-md">
+                        <ion-icon name="lock-closed" class="text-6xl text-indigo-600 mb-4"></ion-icon>
+                        <h3 class="text-2xl font-black text-slate-900 mb-4">¡Casi listo!</h3>
+                        <p class="text-slate-600 mb-8">Para procesar la adopción de <b>{{pet_Info.name}}</b>, necesitamos que formes parte de nuestra comunidad.</p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <a href="{% url 'Register' %}?flag={{pet_Info.id}}" class="px-8 py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200">Crear cuenta</a>
+                            <a href="{% url 'login' %}" class="px-8 py-3 bg-slate-100 text-slate-700 rounded-xl font-bold hover:bg-slate-200 transition-all">Iniciar sesión</a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="flex items-center gap-4 mb-10">
+                    <img src="{% static './img/LogoOficial.png' %}" class="h-10 w-auto" alt="Logo">
+                    <h3 class="text-2xl font-black text-slate-900 uppercase tracking-tight">Solicitud de Adopción</h3>
+                </div>
+
+                <form id="adoptionForm" method="POST" action="{% url 'adoption_pet' %}" class="space-y-6" novalidate>
+                    {% csrf_token %}
+                    <input type="hidden" name="id_pet" value="{{pet_Info.id}}">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-slate-700 ml-1">Tu Nombre</label>
+                            <input type="text" name="nombre" id="nombre" placeholder="Nombre completo" required
+                                class="w-full rounded-2xl border-slate-200 py-4 px-6 focus:ring-2 focus:ring-indigo-600 transition-all outline-none border-2">
+                            <p class="text-xs text-red-500 hidden" id="error-nombre">El nombre es obligatorio (mín. 3 caracteres).</p>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-slate-700 ml-1">Correo</label>
+                            <input type="email" name="correo" id="correo" placeholder="correo@ejemplo.com" required
+                                class="w-full rounded-2xl border-slate-200 py-4 px-6 focus:ring-2 focus:ring-indigo-600 transition-all outline-none border-2">
+                            <p class="text-xs text-red-500 hidden" id="error-correo">Ingresa un correo electrónico válido.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-slate-700 ml-1">Teléfono de contacto</label>
+                        <input type="text" name="telefono" id="telefono" placeholder="+58 412 0000000" required
+                            class="w-full rounded-2xl border-slate-200 py-4 px-6 focus:ring-2 focus:ring-indigo-600 transition-all outline-none border-2">
+                        <p class="text-xs text-red-500 hidden" id="error-telefono">Formato inválido. Usa: +58 412 1234567</p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-bold text-slate-700 ml-1">¿Por qué deseas adoptar?</label>
+                        <textarea name="razon_adopcion" id="razon" rows="4" placeholder="Cuéntanos un poco sobre el hogar que le ofrecerás..." required
+                            class="w-full rounded-2xl border-slate-200 py-4 px-6 focus:ring-2 focus:ring-indigo-600 transition-all outline-none border-2"></textarea>
+                        <p class="text-xs text-red-500 hidden" id="error-razon">Por favor, escribe al menos 20 caracteres.</p>
+                    </div>
+
+                    <button type="submit" id="submitBtn"
+                        class="w-full py-4 bg-indigo-600 text-white rounded-2xl font-black text-lg shadow-xl shadow-indigo-100 hover:bg-indigo-700 hover:-translate-y-1 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+                        ENVIAR SOLICITUD AHORA
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="space-y-20">
+        <div class="relative bg-slate-900 rounded-[3rem] p-12 md:p-24 overflow-hidden shadow-2xl">
+            <img src="{% static './img/mascotaPerro.png' %}" class="absolute right-[-10%] bottom-0 h-[80%] opacity-40 pointer-events-none" alt="Dog">
+            <div class="relative z-10 max-w-2xl">
+                <h2 class="text-indigo-400 font-bold uppercase tracking-widest mb-4">Nuestra Misión</h2>
+                <h3 class="text-4xl md:text-6xl font-black text-white leading-tight mb-8">Todos merecemos una <span class="underline decoration-indigo-500 underline-offset-8">segunda oportunidad</span></h3>
+                <p class="text-xl text-slate-300 font-light">La adopción es el acto de amor más grande. Es darle un hogar a quien no tiene nada y recibir lealtad eterna a cambio.</p>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <h3 class="text-4xl font-black text-slate-900 mb-16">5 Razones para cambiar una vida</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group bg-white p-8 rounded-[2rem] shadow-lg hover:shadow-2xl transition-all border border-slate-50 text-left">
+                    <div class="h-16 w-16 bg-red-100 rounded-2xl flex items-center justify-center mb-6 text-3xl">❤️</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-4">Salvas una vida</h4>
+                    <p class="text-slate-600 leading-relaxed text-sm">Le das una oportunidad a un animal que probablemente ha sufrido el abandono y la soledad.</p>
+                </div>
+                <div class="group bg-white p-8 rounded-[2rem] shadow-lg hover:shadow-2xl transition-all border border-slate-50 text-left">
+                    <div class="h-16 w-16 bg-indigo-100 rounded-2xl flex items-center justify-center mb-6 text-3xl">🤝</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-4">Fomentas la responsabilidad</h4>
+                    <p class="text-slate-600 leading-relaxed text-sm">Desarrollas valores de cuidado, empatía y compromiso protegiendo a un ser vivo.</p>
+                </div>
+                <div class="group bg-white p-8 rounded-[2rem] shadow-lg hover:shadow-2xl transition-all border border-slate-50 text-left">
+                    <div class="h-16 w-16 bg-amber-100 rounded-2xl flex items-center justify-center mb-6 text-3xl">🚫</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-4">Combates la explotación</h4>
+                    <p class="text-slate-600 leading-relaxed text-sm">Ayudas a frenar el negocio de criaderos donde prima el dinero sobre el bienestar.</p>
+                </div>
+                <div class="group bg-white p-8 rounded-[2rem] shadow-lg hover:shadow-2xl transition-all border border-slate-50 text-left">
+                    <div class="h-16 w-16 bg-emerald-100 rounded-2xl flex items-center justify-center mb-6 text-3xl">🧘</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-4">Salud emocional</h4>
+                    <p class="text-slate-600 leading-relaxed text-sm">Las mascotas reducen el estrés, la ansiedad y brindan compañía constante.</p>
+                </div>
+                <div class="group bg-white p-8 rounded-[2rem] shadow-lg hover:shadow-2xl transition-all border border-slate-50 text-left lg:col-span-1">
+                    <div class="h-16 w-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6 text-3xl">💰</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-4">Más económico</h4>
+                    <p class="text-slate-600 leading-relaxed text-sm">Suele ser más accesible y entregamos a los peluditos vacunados y desparasitados.</p>
+                </div>
+
+                <div class="bg-indigo-600 p-8 rounded-[2rem] flex flex-col justify-center items-center text-center text-white shadow-xl shadow-indigo-200">
+                    <h4 class="text-2xl font-black mb-4">¿Listo para conocer a tu nuevo mejor amigo?</h4>
+                    <a href="{% url 'Mascotas' %}" class="px-8 py-3 bg-white text-indigo-600 rounded-xl font-bold hover:scale-105 transition-all">Ver Mascotas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+    const form = document.getElementById('adoptionForm');
+    const inputs = {
+        nombre: document.getElementById('nombre'),
+        correo: document.getElementById('correo'),
+        telefono: document.getElementById('telefono'),
+        razon: document.getElementById('razon')
+    };
+
+    const validators = {
+        nombre: (val) => val.length >= 3,
+        correo: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val),
+        telefono: (val) => /^\+?[\d\s-]{7,15}$/.test(val),
+        razon: (val) => val.length >= 20
+    };
+
+    const toggleError = (input, isValid, errorId) => {
+        const errorEl = document.getElementById(errorId);
+        if (isValid) {
+            input.classList.replace('border-red-500', 'border-green-500');
+            input.classList.add('border-slate-200');
+            errorEl.classList.add('hidden');
+        } else {
+            input.classList.remove('border-slate-200', 'border-green-500');
+            input.classList.add('border-red-500');
+            errorEl.classList.remove('hidden');
+        }
+    };
+
+    Object.keys(inputs).forEach(key => {
+        if(inputs[key]) {
+            inputs[key].addEventListener('input', () => {
+                toggleError(inputs[key], validators[key](inputs[key].value), `error-${key}`);
+            });
+        }
+    });
+
+    form.addEventListener('submit', (e) => {
+        let isFormValid = true;
+        Object.keys(inputs).forEach(key => {
+            const isValid = validators[key](inputs[key].value);
+            toggleError(inputs[key], isValid, `error-${key}`);
+            if (!isValid) isFormValid = false;
+        });
+
+        if (!isFormValid) e.preventDefault();
+    });
+
+    {% if request.user.is_anonymous %}
+    document.querySelectorAll("input, textarea, button[type='submit']").forEach(el => {
+        el.disabled = true;
+    });
+    {% endif %}
+</script>
+{% endblock %}

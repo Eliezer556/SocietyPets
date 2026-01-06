@@ -1,0 +1,121 @@
+{% extends "layouts/index.html" %}
+{% load static %}
+
+{% block content %}
+<div class="bg-slate-50 min-h-screen py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="mb-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <h1 class="text-3xl font-black text-slate-900 tracking-tight">Panel de Gestión</h1>
+                <p class="text-slate-500 mt-1">Administra las solicitudes de adopción pendientes de Society Pets.</p>
+            </div>
+            <div class="bg-indigo-600 text-white px-5 py-2 rounded-2xl text-sm font-bold shadow-lg shadow-indigo-100 flex items-center gap-2">
+                <ion-icon name="document-text" class="text-lg"></ion-icon>
+                {{ solicitudes|length }} Solicitudes
+            </div>
+        </div>
+
+        <div class="bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900 text-white">
+                            <th class="px-6 py-5 font-bold text-sm uppercase tracking-wider">Usuario</th>
+                            <th class="px-6 py-5 font-bold text-sm uppercase tracking-wider">Mascota</th>
+                            <th class="px-6 py-5 font-bold text-sm uppercase tracking-wider">Razón de Adopción</th>
+                            <th class="px-6 py-5 font-bold text-sm uppercase tracking-wider">Contacto</th>
+                            <th class="px-6 py-5 font-bold text-sm uppercase tracking-wider text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        {% for solicitud in solicitudes %}
+                        <tr class="hover:bg-slate-50/80 transition-colors group">
+                            <td class="px-6 py-6">
+                                <div class="flex items-center gap-3">
+                                    <div class="h-10 w-10 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center font-bold">
+                                        {{ solicitud.user.username|slice:":1"|upper }}
+                                    </div>
+                                    <span class="font-bold text-slate-700">{{ solicitud.user.username }}</span>
+                                </div>
+                            </td>
+
+                            <td class="px-6 py-6">
+                                <div class="inline-flex items-center gap-2 bg-amber-50 text-amber-700 px-3 py-1 rounded-lg font-bold text-xs uppercase italic border border-amber-100">
+                                    <ion-icon name="paw"></ion-icon>
+                                    {{ solicitud.pet.name }}
+                                </div>
+                            </td>
+
+                            <td class="px-6 py-6">
+                                <div class="max-h-20 overflow-y-auto text-sm text-slate-500 leading-relaxed pr-2 custom-scrollbar max-w-xs italic">
+                                    "{{ solicitud.razon_adopcion }}"
+                                </div>
+                            </td>
+
+                            <td class="px-6 py-6">
+                                <div class="flex flex-col gap-1">
+                                    <div class="flex items-center gap-2 text-sm text-slate-600">
+                                        <ion-icon name="mail-outline" class="text-indigo-500"></ion-icon>
+                                        {{ solicitud.correo }}
+                                    </div>
+                                    <div class="flex items-center gap-2 text-sm text-slate-600">
+                                        <ion-icon name="call-outline" class="text-indigo-500"></ion-icon>
+                                        {{ solicitud.telefono }}
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td class="px-6 py-6 text-center">
+                                <form method="POST" class="flex items-center justify-center gap-3">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="adoption_id" value="{{ solicitud.id }}">
+                                    
+                                    <button type="submit" name="action" value="aprobar" 
+                                        class="flex items-center gap-2 bg-emerald-500 text-white px-4 py-2 rounded-xl font-bold text-xs shadow-md shadow-emerald-100 hover:bg-emerald-600 hover:-translate-y-0.5 transition-all active:scale-95">
+                                        <ion-icon name="checkmark-circle" class="text-lg"></ion-icon>
+                                        Aprobar
+                                    </button>
+
+                                    <button type="submit" name="action" value="rechazar" 
+                                        class="flex items-center gap-2 bg-white border-2 border-rose-500 text-rose-500 px-4 py-2 rounded-xl font-bold text-xs hover:bg-rose-500 hover:text-white transition-all active:scale-95">
+                                        <ion-icon name="close-circle" class="text-lg"></ion-icon>
+                                        Rechazar
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="px-6 py-24 text-center">
+                                <div class="flex flex-col items-center gap-4">
+                                    <ion-icon name="checkmark-done-circle-outline" class="text-7xl text-slate-200"></ion-icon>
+                                    <p class="text-slate-400 font-medium text-xl">No hay solicitudes pendientes por ahora.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+    }
+</style>
+{% endblock %}
